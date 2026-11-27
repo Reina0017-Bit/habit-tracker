@@ -1,16 +1,21 @@
 
 import { useState } from "react";
 
-import { useHabits } from "../hooks/useHabits";
+import type { Dispatch, SetStateAction } from "react";
+import type { AppData } from "../services/storageService";
 import { getToday, getDayOfWeek, getDaysInMonth } from "../utils/date";
 import { isScheduledDate } from "../services/scheduleService";
 import { setRecord } from "../services/recordService";
 import { loadAppData } from "../services/storageService";
 
+type HistoryProps = {
+  data: AppData;
+  setData: Dispatch<SetStateAction<AppData>>;
+};
+
 const WEEKDAYS = ["月", "火", "水", "木", "金", "土", "日"];
 
-function History() {
-  const { data, setData } = useHabits();
+function History({ data, setData }: HistoryProps) {
 
   const today = getToday();
 

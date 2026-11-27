@@ -894,3 +894,88 @@ button {
     width: 100%;
   }
 }
+
+/* ===== Backup page ===== */
+
+
+/* ===== Backup page ===== */
+
+.backup-page {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 900px;
+}
+
+.backup-page .page-header {
+  margin-bottom: 4px;
+}
+
+.backup-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 28px;
+  background: #ffffff;
+  border: 1px solid #e8eee9;
+  border-radius: 16px;
+}
+
+.backup-section h2 {
+  margin: 0;
+  color: #34443a;
+  font-size: 19px;
+}
+
+.backup-section p {
+  margin: 0;
+  color: #78837c;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.backup-section:first-of-type {
+  background: #f1f7f2;
+  border-color: #e1ece3;
+}
+
+.backup-section:first-of-type .primary-button {
+  margin-top: 8px;
+}
+
+.backup-file-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+.backup-warning {
+  color: #b65b53 !important;
+  font-size: 13px !important;
+}
+
+.backup-page .success-message,
+.backup-page .error-message {
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.backup-page .success-message {
+  background: #eaf3ec;
+  color: #397653;
+}
+
+.backup-page .error-message {
+  background: #fbefed;
+  color: #b65b53;
+}
+
+@media (max-width: 600px) {
+  .backup-section {
+    padding: 20px;
+  }
+}

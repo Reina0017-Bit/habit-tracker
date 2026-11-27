@@ -1,7 +1,8 @@
 
 import { useState } from "react";
 
-import { useHabits } from "../hooks/useHabits";
+import type { Dispatch, SetStateAction } from "react";
+import type { AppData } from "../services/storageService";
 import { getToday } from "../utils/date";
 import { isScheduledDate } from "../services/scheduleService";
 import { setRecord } from "../services/recordService";
@@ -13,9 +14,12 @@ import {
   calculateStreak,
 } from "../services/statisticsService";
 
+type DashboardProps = {
+  data: AppData;
+  setData: Dispatch<SetStateAction<AppData>>;
+};
 
-function Dashboard() {
-  const { data, setData } = useHabits();
+function Dashboard({ data, setData }: DashboardProps) {
   const [error, setError] = useState<string | null>(null);
 
   const today = getToday();

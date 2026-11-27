@@ -1,7 +1,8 @@
 
 import { useState } from "react";
 
-import { useHabits } from "../hooks/useHabits";
+import type { Dispatch, SetStateAction } from "react";
+import type { AppData } from "../services/storageService";
 import {
   createHabit,
   updateHabit,
@@ -14,6 +15,11 @@ import {
 import { loadAppData } from "../services/storageService";
 import { getToday } from "../utils/date";
 
+type HabitsProps = {
+  data: AppData;
+  setData: Dispatch<SetStateAction<AppData>>;
+};
+
 const WEEKDAYS = [
   { label: "日", value: 0 },
   { label: "月", value: 1 },
@@ -24,8 +30,7 @@ const WEEKDAYS = [
   { label: "土", value: 6 },
 ];
 
-function Habits() {
-  const { data, setData } = useHabits();
+function Habits({ data, setData }: HabitsProps) {
 
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");

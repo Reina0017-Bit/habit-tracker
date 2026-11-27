@@ -1,4 +1,4 @@
-type Page = "Dashboard" | "Habits" | "History";
+type Page = "Dashboard" | "Habits" | "History" | "Backup";
 
 type SidebarProps = {
   currentPage: Page;
@@ -9,6 +9,7 @@ const menuItems: { name: Page; label: string }[] = [
   { name: "Dashboard", label: "ダッシュボード" },
   { name: "Habits", label: "習慣管理" },
   { name: "History", label: "履歴" },
+  { name: "Backup", label: "バックアップ" },
 ];
 
 function Sidebar({ currentPage, onPageChange }: SidebarProps) {

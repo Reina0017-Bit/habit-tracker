@@ -65,7 +65,7 @@ function isHabitRecord(value: unknown): value is HabitRecord {
 }
 
 // 保存データ全体が正しいか判定する
-function isAppData(value: unknown): value is AppData {
+export function isAppData(value: unknown): value is AppData {
   return (
     isObject(value) &&
     Array.isArray(value.habits) &&
@@ -105,10 +105,10 @@ export function loadAppData(): AppData {
 export function saveAppData(data: AppData): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    } catch (error) {
-    console.error("データの読み込みに失敗しました。", error);
-    throw new Error("保存データを読み込めませんでした。", {
-        cause: error,
+  } catch (error) {
+    console.error("データの保存に失敗しました。", error);
+    throw new Error("保存データを書き込めませんでした。", {
+      cause: error,
     });
-    }
+  }
 }
