@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { Dispatch, SetStateAction } from "react";
 import type { AppData } from "../services/storageService";
 import { getToday } from "../utils/date";
-import { isScheduledDate } from "../services/scheduleService";
+import { isScheduledDateFromData } from "../services/scheduleService";
 import { setRecord } from "../services/recordService";
 import { loadAppData } from "../services/storageService";
 import {
@@ -26,7 +26,7 @@ function Dashboard({ data, setData }: DashboardProps) {
 
   // 今日実施する習慣だけを抽出
   const todayHabits = data.habits.filter((habit) =>
-    isScheduledDate(habit.id, today),
+    isScheduledDateFromData(data.schedules, habit.id, today),
   );
 
   // 今日の達成状況

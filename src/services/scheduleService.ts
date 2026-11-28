@@ -143,3 +143,30 @@ export function updateSchedule(
 
   return newSchedule;
 }
+
+// 指定したデータ内から実施予定か判定する
+export function isScheduledDateFromData(
+  schedules: HabitSchedule[],
+  habitId: string,
+  date: string,
+): boolean {
+  const schedule = schedules
+    .filter(
+      (item) =>
+        item.habitId === habitId &&
+        item.effectiveFrom <= date,
+    )
+    .sort((a, b) =>
+      b.effectiveFrom.localeCompare(a.effectiveFrom),
+    )[0];
+
+  if (!schedule) {
+    return false;
+  }
+
+  if (schedule.frequency === "daily") {
+    return true;
+  }
+
+  return schedule.weekdays.includes(getDayOfWeek(date));
+}
